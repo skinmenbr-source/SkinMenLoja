@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinMen - Loja Oficial</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --accent-color: #000000;
+            --gray-light: #f4f4f4;
+            --font-serif: 'Georgia', 'Times New Roman', serif;
+            --font-logo: 'Playfair Display', serif;
+            --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- BARRA DE NAVEGAÇÃO --- */
+        .top-nav {
+            background-color: var(--accent-color);
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+            padding: 0 20px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            font-weight: bold;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover { opacity: 0.7; }
+
+        /* --- HEADER COM LOGO --- */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .text-logo {
+            font-family: var(--font-logo);
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .hero p { color: #666; font-size: 1.1rem; }
+
+        /* --- TÍTULOS E SEÇÕES --- */
+        .section-title {
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin: 80px 0 20px;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 10px auto 0;
+        }
+
+        /* --- PRODUTOS --- */
+        .products-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff;
+            width: 300px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .product-card.visible { opacity: 1; transform: translateY(0); }
+
+        .product-card:hover {
+            border-color: var(--gray-light);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            filter: contrast(1.05);
+        }
+
+        .product-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 20px;
+            list-style: none;
+            text-align: left;
+            padding-left: 15px;
+            min-height: 100px;
+        }
+
+        .product-desc li {
+            margin-bottom: 5px;
+            padding-left: 10px;
+            border-left: 2px solid var(--accent-color);
+        }
+
+        .btn-buy {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 0;
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-buy:hover { background-color: #333; }
+
+        /* --- EXTRAS --- */
+        .coming-soon {
+            text-align: center;
+            padding: 40px;
+            background-color: var(--gray-light);
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 4px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--gray-light);
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        /* --- AJUSTES PARA CELULAR --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 15px;
+                padding: 5px;
+            }
+            
+            .nav-links a {
+                font-size: 0.70rem; 
+            }
+
+            .top-nav {
+                padding: 10px 0;
+            }
+
+            .text-logo {
+                font-size: 2.5rem;
+            }
+
+            .products-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <ul class="nav-links">
+            <li><a href="#skincare">Cuidados com a Pele</a></li>
+            <li><a href="#barba">Barba e Cabelo</a></li>
+            <li><a href="#fragrancias">Fragrâncias</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <a href="#" class="text-logo">SkinMen</a>
+    </header>
+
+    <section class="hero">
+        <h1>Cuidados Essenciais. Sem Complicações.</h1>
+        <p>Produtos selecionados para elevar a autoestima do homem moderno.</p>
+    </section>
+
+    <div id="skincare">
+        
+        <h2 class="section-title">Coleção Principia</h2>
+        <section class="products-container">
+            <article class="product-card">
+                <img src="produto1.png" alt="Kit Pele Sensível" class="product-img">
+                <h3 class="product-title">Kit Pele Sensível</h3>
+                <ul class="product-desc">
+                    <li>Gel de Limpeza (GL-02)</li>
+                    <li>Protetor Solar FPS 60</li>
+                    <li>Reduz oleosidade</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/147SW8J" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="produto2.png" alt="Kit Anti-acne" class="product-img">
+                <h3 class="product-title">Kit Anti-Acne Trio</h3>
+                <ul class="product-desc">
+                    <li>Gel GL-01 + Sérum Mix-01</li>
+                    <li>Protetor Solar FPS 60</li>
+                    <li>Combate acne severa</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/23E6NKL" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="produto3.png" alt="Kit Rotina Diária" class="product-img">
+                <h3 class="product-title">Kit Hidratação Diária</h3>
+                <ul class="product-desc">
+                    <li>Gel GL-03 + Hidratante</li>
+                    <li>Protetor Solar FPS 60</li>
+                    <li>Recupera o viço</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/2VV61Aq" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+        </section>
+
+        <h2 class="section-title">Coleção Major</h2>
+        <section class="products-container">
+            <article class="product-card">
+                <img src="major1.png" alt="Sérum Antioleosidade" class="product-img">
+                <h3 class="product-title">Sérum Antioleosidade</h3>
+                <ul class="product-desc">
+                    <li>Niacinamida + Zinco PCA</li>
+                    <li>Controla a oleosidade</li>
+                    <li>Reduz poros dilatados</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/1em4Adv" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="major4.png" alt="Sérum Antiolheiras" class="product-img">
+                <h3 class="product-title">Sérum Antiolheiras</h3>
+                <ul class="product-desc">
+                    <li>Cafeína + Ácido Ferúlico</li>
+                    <li>Previne e reduz olheiras</li>
+                    <li>Ação antioxidante</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/2TpgttS" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="major2.png" alt="Sérum Antiacne" class="product-img">
+                <h3 class="product-title">Sérum Antiacne</h3>
+                <ul class="product-desc">
+                    <li>Ácido Mandélico + Arbutin</li>
+                    <li>Trata e combate manchas</li>
+                    <li>Reduz inflamações</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/2eqet7E" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="major5.png" alt="Esfoliante Facial" class="product-img">
+                <h3 class="product-title">Esfoliante Facial</h3>
+                <ul class="product-desc">
+                    <li>Limpeza Profunda</li>
+                    <li>Retira as impurezas</li>
+                    <li>Desobstrui os poros</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/2o5m3N9" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="major3.png" alt="Sérum Antissinais" class="product-img">
+                <h3 class="product-title">Sérum Antissinais</h3>
+                <ul class="product-desc">
+                    <li>Ácido Hialurônico + Vit. C</li>
+                    <li>Revitaliza e tonifica</li>
+                    <li>Hidratação potente</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/1LuiAyK" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+        </section>
+    </div>
+
+    <!-- NOVA SEÇÃO BARBA E CABELO -->
+    <div id="barba">
+        <h2 class="section-title">Barba e Cabelo</h2>
+        <section class="products-container">
+            <article class="product-card">
+                <img src="barba1.png" alt="Kit Completo para Barba" class="product-img">
+                <h3 class="product-title">Kit Crescimento de Barba</h3>
+                <ul class="product-desc">
+                    <li>Ajuda no Crescimento</li>
+                    <li>Evita Quedas Fortalecendo a Raiz</li>
+                    <li>Ação Rápida</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/2S5XewB" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="barba2.png" alt="Balm Hidratante para Barba" class="product-img">
+                <h3 class="product-title">Kit Completo para Barba</h3>
+                <ul class="product-desc">
+                    <li>Reduz o frizz e o ressecamento</li>
+                    <li>Toque seco, sem pesar</li>
+                    <li>Ajuda a modelar a barba no dia a dia</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/2dFFZHG" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="barba3.png" alt="Óleo para Barba Premium" class="product-img">
+                <h3 class="product-title">Tônico Capilar</h3>
+                <ul class="product-desc">
+                    <li>Nutrição intensa dos fios</li>
+                    <li>Ajuda no crescimento saudável</li>
+                    <li>Perfume suave e elegante</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/1b4RR8d" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="barba4.png" alt="Pomada Modeladora para Cabelo" class="product-img">
+                <h3 class="product-title">Kit Cabelo E Barba Bio Extratus</h3>
+                <ul class="product-desc">
+                    <li>Versatilidade</li>
+                    <li>Não resseca os fios</li>
+                    <li>Ideal para uso diário</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/1LPisYv" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="barba5.png" alt="Shampoo Barba e Cabelo" class="product-img">
+                <h3 class="product-title">Shampoo Barba e Cabelo</h3>
+                <ul class="product-desc">
+                    <li>Limpeza suave, sem agredir</li>
+                    <li>Controla oleosidade excessiva</li>
+                    <li>Deixa sensação de frescor</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/1aSZR4y" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+
+            <article class="product-card">
+                <img src="barba6.png" alt="Kit Crescimento da Barba" class="product-img">
+                <h3 class="product-title">Shampoo Gengibre For Men</h3>
+                <ul class="product-desc">
+                    <li>Nutrição e redução da oleosidade dos fios</li>
+                    <li>Sensação de refrescância e limpeza profunda</li>
+                    <li>Desenvolvido para atender às necessidades do cabelo masculino</li>
+                </ul>
+                <a href="https://mercadolivre.com/sec/18Se7xs" target="_blank" class="btn-buy">Comprar Agora</a>
+            </article>
+        </section>
+    </div>
+
+ <div id="fragrancias">
+    <h2 class="section-title">Fragrâncias</h2>
+    <section class="products-container">
+        <article class="product-card">
+            <img src="frag1.png" alt="Fragrância 1" class="product-img">
+            <h3 class="product-title">Egeo Spicy Vibe Colônia 90ml</h3>
+            <ul class="product-desc">
+                <li>Família olfativa: amadeirado.</li>
+                <li>Fragrância Marcante</li>
+                <li>Ideal para homens</li>
+            </ul>
+            <a href="https://mercadolivre.com/sec/1ScD7qi" target="_blank" class="btn-buy">Comprar Agora</a>
+        </article>
+
+        <article class="product-card">
+            <img src="frag2.png" alt="Fragrância 2" class="product-img">
+            <h3 class="product-title">Paris Elysees Dark Caviar Eau de Toillete Masculino 100ml</h3>
+            <ul class="product-desc">
+                <li>Duração aproximada de 12 horas</li>
+                <li>Fragrância amadeirada oriental com notas de tabaco e rum</li>
+                <li>Produto vegano e livre de crueldade</li>
+            </ul>
+            <a href="https://mercadolivre.com/sec/2zArcKJ" target="_blank" class="btn-buy">Comprar Agora</a>
+        </article>
+
+        <article class="product-card">
+            <img src="frag3.png" alt="Fragrância 3" class="product-img">
+            <h3 class="product-title">Perfume Masculino Zino Eau De Toilette Spray 125ml Davidoff</h3>
+            <ul class="product-desc">
+                <li>Aroma: amadeirado</li>
+                <li>lançado no mercado desde 1986</li>
+                <li>excelente relação custo-benefício</li>
+            </ul>
+            <a href="https://mercadolivre.com/sec/1KfudyP" target="_blank" class="btn-buy">Comprar Agora</a>
+        </article>
+
+        <article class="product-card">
+            <img src="frag4.png" alt="Fragrância 4" class="product-img">
+            <h3 class="product-title">Perfume Malbec Gold Deo colônia 100 ml</h3>
+            <ul class="product-desc">
+                <li>fragrância do homem sensual</li>
+                <li>Combina notas cítricas e especiadas com refrescância,</li>
+                <li>para o dia a dia do homem moderno</li>
+            </ul>
+            <a href="https://mercadolivre.com/sec/2EN5v1r" target="_blank" class="btn-buy">Comprar Agora</a>
+        </article>
+
+        <article class="product-card">
+            <img src="frag5.png" alt="Fragrância 5" class="product-img">
+            <h3 class="product-title">Perfume Masculino Avon Black Essential Dark 100 mL</h3>
+            <ul class="product-desc">
+                <li>Família olfativa: ervas madeira</li>
+                <li>perfume para aqueles com espírito aventureiro</li>
+                <li>perfeito para o dia a dia</li>
+            </ul>
+            <a href="https://mercadolivre.com/sec/2ZGVKMn" target="_blank" class="btn-buy">Comprar Agora</a>
+        </article>
+
+        <article class="product-card">
+            <img src="frag6.png" alt="Fragrância 6" class="product-img">
+            <h3 class="product-title">Coffee Man Duo Deo colônia 100ml</h3>
+            <ul class="product-desc">
+                <li>Família olfativa: fougère ambarado amadeirado</li>
+                <li>Apresenta notas refrescantes na abertura</li>
+                <li>Marcante e inesquecível</li>
+            </ul>
+            <a href="https://mercadolivre.com/sec/1UsmrQC" target="_blank" class="btn-buy">Comprar Agora</a>
+        </article>
+    </section>
+</div>
+
+
+    <footer>
+        <p>&copy; 2025 SkinMen. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const cards = document.querySelectorAll('.product-card');
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+
+</body>
+</html>
